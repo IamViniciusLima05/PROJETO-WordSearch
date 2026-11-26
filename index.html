@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WordSearch | Caça-palavras temático</title>
+  <meta name="description" content="Caça-palavras com temas, grade gerada automaticamente, cronômetro e recordes.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topo">
+    <h1 class="marca">Word<span>Search</span></h1>
+    <div class="placar">
+      <div class="chip"><small>Tempo</small><b id="tempo">00:00</b></div>
+      <div class="chip"><small>Achadas</small><b id="achadas">0/0</b></div>
+      <div class="chip"><small>Recorde</small><b id="recorde">—</b></div>
+    </div>
+  </header>
+
+  <section class="config" aria-label="Configurações do jogo">
+    <label>Tema
+      <select id="tema"></select>
+    </label>
+    <div class="dif" role="radiogroup" aria-label="Dificuldade">
+      <label><input type="radio" name="dif" value="facil" checked><span>Fácil</span></label>
+      <label><input type="radio" name="dif" value="medio"><span>Médio</span></label>
+      <label><input type="radio" name="dif" value="dificil"><span>Difícil</span></label>
+    </div>
+    <button class="btn" id="novo">Novo jogo</button>
+    <button class="btn sec" id="dica">💡 Dica</button>
+  </section>
+
+  <main class="jogo">
+    <div class="tabuleiro-wrap">
+      <div class="tabuleiro" id="tabuleiro" role="grid" aria-label="Grade do caça-palavras"></div>
+      <svg class="marcas" id="marcas" aria-hidden="true"></svg>
+      <div class="selecao" id="selecao" aria-live="polite"></div>
+    </div>
+    <aside class="lado">
+      <h2 id="nome-tema">Palavras</h2>
+      <p class="regra" id="regra"></p>
+      <ul class="palavras" id="palavras"></ul>
+    </aside>
+  </main>
+
+  <dialog id="dlg-fim" aria-labelledby="fim-titulo">
+    <form method="dialog" class="fim">
+      <div class="confete" aria-hidden="true">🎉</div>
+      <h2 id="fim-titulo">Você achou tudo!</h2>
+      <p id="fim-texto"></p>
+      <ol class="ranking" id="ranking"></ol>
+      <div class="fim__btns"><button class="btn sec" value="fechar">Ver grade</button><button class="btn" value="novo">Jogar de novo</button></div>
+    </form>
+  </dialog>
+  <div class="toast" id="toast" role="status" hidden></div>
+  <script src="js/script.js"></script>
+</body>
+</html>

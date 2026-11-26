@@ -1,0 +1,92 @@
+/* WordSearch — papel quadriculado, cores de marca-texto */
+:root {
+  --fundo: #fff8ec;
+  --papel: #ffffff;
+  --tinta: #2b2140;
+  --suave: #7a6f8c;
+  --linha: #eadfcd;
+  --roxo: #6c3ce1;
+  --raio: 20px;
+}
+[hidden] { display: none !important; }
+* { box-sizing: border-box; min-width: 0; }
+body {
+  margin: 0; color: var(--tinta); font: 17px/1.5 "Fredoka", system-ui, sans-serif;
+  background: var(--fundo) radial-gradient(circle, #ecdcc2 1px, transparent 1.5px) 0 0 / 22px 22px;
+  min-height: 100vh;
+}
+button, input, select { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--roxo); outline-offset: 2px; }
+
+.topo { max-width: 1100px; margin: 0 auto; padding: 20px; display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; }
+.marca { margin: 0; font-size: 34px; font-weight: 700; letter-spacing: -.01em; }
+.marca span { color: var(--roxo); }
+.placar { display: flex; gap: 8px; }
+.chip { background: var(--papel); border: 2px solid var(--tinta); border-radius: 14px; padding: 4px 14px; box-shadow: 3px 3px 0 var(--tinta); text-align: center; }
+.chip small { display: block; font-size: 12px; color: var(--suave); line-height: 1.2; }
+.chip b { font-family: "JetBrains Mono", monospace; font-size: 18px; }
+
+.config { max-width: 1100px; margin: 0 auto; padding: 0 20px 16px; display: flex; gap: 10px; align-items: end; flex-wrap: wrap; }
+.config > label { display: grid; font-size: 13px; color: var(--suave); font-weight: 500; }
+select { border: 2px solid var(--tinta); border-radius: 12px; padding: 8px 12px; background: var(--papel); font-weight: 500; min-width: 180px; }
+.dif { display: flex; border: 2px solid var(--tinta); border-radius: 12px; overflow: hidden; background: var(--papel); }
+.dif input { position: absolute; opacity: 0; }
+.dif span { display: block; padding: 8px 14px; cursor: pointer; font-weight: 500; }
+.dif label + label span { border-left: 2px solid var(--tinta); }
+.dif input:checked + span { background: var(--tinta); color: #fff; }
+.dif input:focus-visible + span { outline: 3px solid var(--roxo); outline-offset: -3px; }
+.btn { border: 2px solid var(--tinta); border-radius: 12px; background: var(--roxo); color: #fff; padding: 8px 18px; font-weight: 600; cursor: pointer; box-shadow: 3px 3px 0 var(--tinta); }
+.btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--tinta); }
+.btn.sec { background: #ffd43b; color: var(--tinta); }
+
+.jogo { max-width: 1100px; margin: 0 auto; padding: 0 20px 50px; display: grid; grid-template-columns: minmax(0, 620px) 1fr; gap: 24px; align-items: start; }
+.tabuleiro-wrap { position: relative; background: var(--papel); border: 3px solid var(--tinta); border-radius: var(--raio); box-shadow: 6px 6px 0 var(--tinta); padding: 12px; touch-action: none; user-select: none; -webkit-user-select: none; }
+.tabuleiro { display: grid; grid-template-columns: repeat(var(--n, 12), 1fr); position: relative; z-index: 2; }
+.cel { aspect-ratio: 1; display: grid; place-items: center; font-family: "JetBrains Mono", monospace; font-size: clamp(14px, 3.6vw, 24px); cursor: pointer; border-radius: 50%; transition: transform .1s; }
+.cel.sel { background: rgba(108, 60, 225, .22); transform: scale(1.08); }
+.cel.dica { animation: pisca 1s ease 3; }
+@keyframes pisca { 50% { background: #ffd43b; } }
+.marcas { position: absolute; inset: 12px; width: calc(100% - 24px); height: calc(100% - 24px); z-index: 1; pointer-events: none; }
+.marcas line { stroke-linecap: round; opacity: .45; }
+.selecao { position: absolute; left: 50%; top: -18px; transform: translateX(-50%); background: var(--tinta); color: #fff; font-family: "JetBrains Mono", monospace; padding: 2px 12px; border-radius: 999px; font-size: 15px; z-index: 3; letter-spacing: .1em; }
+.selecao:empty { display: none; }
+.tabuleiro-wrap.erro { animation: treme .3s; }
+@keyframes treme { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+
+.lado { background: var(--papel); border: 3px solid var(--tinta); border-radius: var(--raio); padding: 18px 20px; box-shadow: 6px 6px 0 var(--tinta); }
+.lado h2 { margin: 0; font-size: 22px; }
+.regra { margin: 2px 0 12px; color: var(--suave); font-size: 14px; }
+.palavras { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 14px; }
+.palavras li { font-weight: 500; letter-spacing: .04em; display: flex; align-items: center; gap: 8px; }
+.palavras li::before { content: ""; width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--tinta); flex: none; }
+.palavras li.ok { text-decoration: line-through 3px var(--c); color: var(--suave); }
+.palavras li.ok::before { background: var(--c); border-color: var(--c); }
+
+dialog { border: 3px solid var(--tinta); border-radius: 24px; padding: 0; width: min(420px, calc(100% - 24px)); box-shadow: 8px 8px 0 var(--tinta); }
+dialog::backdrop { background: rgba(43, 33, 64, .45); }
+.fim { padding: 24px; text-align: center; }
+.confete { font-size: 52px; line-height: 1; }
+.fim h2 { margin: 8px 0 4px; }
+.fim p { margin: 0 0 14px; color: var(--suave); }
+.ranking { text-align: left; margin: 0 0 18px; padding: 0; list-style: none; counter-reset: r; border: 2px solid var(--linha); border-radius: 14px; overflow: hidden; }
+.ranking li { counter-increment: r; display: flex; justify-content: space-between; padding: 6px 12px; font-size: 15px; }
+.ranking li::before { content: counter(r) "º"; font-weight: 700; width: 30px; }
+.ranking li span { flex: 1; color: var(--suave); }
+.ranking li + li { border-top: 1px solid var(--linha); }
+.ranking li.novo { background: #fff3bf; font-weight: 600; }
+.fim__btns { display: flex; gap: 10px; justify-content: center; }
+.toast { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); background: var(--tinta); color: #fff; padding: 10px 18px; border-radius: 999px; z-index: 40; }
+
+@media (max-width: 860px) {
+  .jogo { grid-template-columns: 1fr; }
+}
+@media (max-width: 520px) {
+  .topo { padding: 14px; }
+  .marca { font-size: 28px; }
+  .config, .jogo { padding-left: 14px; padding-right: 14px; }
+  .config > label, select { width: 100%; }
+  .chip { padding: 3px 10px; }
+  .tabuleiro-wrap { padding: 6px; border-radius: 16px; }
+  .cel { font-size: calc(70vw / var(--n, 12)); }
+  .marcas { inset: 6px; width: calc(100% - 12px); height: calc(100% - 12px); }
+}
